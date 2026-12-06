@@ -206,13 +206,190 @@
     });
   }
 
+  const THEME_KEY = 'neo-theme';
+  const THEME_FIELDS = [
+    ['--accent', '强调色'],
+    ['--ink', '标题色'],
+    ['--body', '正文色'],
+    ['--muted', '次要文字'],
+    ['--canvas', '页面背景'],
+    ['--surface-soft', '浅灰背景'],
+    ['--hairline', '分隔线']
+  ];
+  const DEFAULT_THEME = {
+    '--accent': '#C26B3A',
+    '--ink': '#171A20',
+    '--body': '#393C41',
+    '--muted': '#5C5E62',
+    '--canvas': '#FFFFFF',
+    '--surface-soft': '#F4F4F4',
+    '--hairline': '#EEEEEE'
+  };
+
+  function clamp(value) {
+    return Math.max(0, Math.min(255, Math.round(value)));
+  }
+
+  function shade(hex, percent) {
+    const raw = hex.replace('#', '');
+    const full = raw.length === 3
+      ? raw.split('').map(function (c) { return c + c; }).join('')
+      : raw;
+    const number = parseInt(full, 16);
+    const channels = [
+      (number >> 16) & 255,
+      (number >> 8) & 255,
+      number & 255
+    ];
+    return '#' + channels.map(function (channel) {
+      return clamp(channel * (1 + percent / 100)).toString(16).padStart(2, '0');
+    }).join('').toUpperCase();
+  }
+
+  function getTheme() {
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(THEME_KEY)) || {};
+    } catch (error) {
+      saved = {};
+    }
+    const theme = {};
+    THEME_FIELDS.forEach(function (field) {
+      theme[field[0]] = saved[field[0]] || DEFAULT_THEME[field[0]];
+    });
+    return theme;
+  }
+
+  function applyTheme(theme) {
+    Object.keys(theme).forEach(function (key) {
+      document.documentElement.style.setProperty(key, theme[key]);
+    });
+    document.documentElement.style.setProperty('--accent-hover', shade(theme['--accent'], 18));
+    document.documentElement.style.setProperty('--accent-active', shade(theme['--accent'], -15));
+  }
+
+  function themeCss(theme) {
+    const lines = THEME_FIELDS.map(function (field) {
+      return '  ' + field[0] + ': ' + theme[field[0]] + ';';
+    });
+    lines.push('  --accent-hover: ' + shade(theme['--accent'], 18) + ';');
+    lines.push('  --accent-active: ' + shade(theme['--accent'], -15) + ';');
+    return ':root {\n' + lines.join('\n') + '\n}\n';
+  }
+
+  function initThemePanel() {
+    if (document.getElementById('neo-theme-panel')) return;
+
+    const toggle = document.createElement('button');
+    toggle.id = 'neo-theme-toggle';
+    toggle.className = 'theme-toggle';
+    toggle.type = 'button';
+    toggle.textContent = '外观';
+
+    const panel = document.createElement('div');
+    panel.id = 'neo-theme-panel';
+    panel.className = 'theme-panel';
+
+    const initial = getTheme();
+    const heading = document.createElement('h2');
+    heading.textContent = '外观设置';
+    panel.appendChild(heading);
+
+    THEME_FIELDS.forEach(function (field) {
+      const row = document.createElement('label');
+      row.className = 'theme-row';
+
+      const label = document.createElement('span');
+      label.textContent = field[1];
+
+      const input = document.createElement('input');
+      input.type = 'color';
+      input.setAttribute('data-theme-key', field[0]);
+      input.value = initial[field[0]];
+
+      row.appendChild(label);
+      row.appendChild(input);
+      panel.appendChild(row);
+    });
+
+    const actions = document.createElement('div');
+    actions.className = 'theme-actions';
+
+    const resetButton = document.createElement('button');
+    resetButton.className = 'filter-btn';
+    resetButton.type = 'button';
+    resetButton.setAttribute('data-theme-reset', '');
+    resetButton.textContent = '恢复默认';
+
+    const copyButton = document.createElement('button');
+    copyButton.className = 'filter-btn';
+    copyButton.type = 'button';
+    copyButton.setAttribute('data-theme-copy', '');
+    copyButton.textContent = '复制 CSS';
+
+    actions.appendChild(resetButton);
+    actions.appendChild(copyButton);
+    panel.appendChild(actions);
+
+    const note = document.createElement('p');
+    note.className = 'theme-note';
+    note.textContent = '更改只保存在当前浏览器。点“复制 CSS”可把配置永久写入代码。';
+    panel.appendChild(note);
+
+    document.body.appendChild(toggle);
+    document.body.appendChild(panel);
+
+    const inputs = panel.querySelectorAll('input[type="color"]');
+
+    inputs.forEach(function (input) {
+      input.addEventListener('input', function (event) {
+        const theme = getTheme();
+        theme[event.target.getAttribute('data-theme-key')] = event.target.value;
+        localStorage.setItem(THEME_KEY, JSON.stringify(theme));
+        applyTheme(theme);
+      });
+    });
+
+    toggle.addEventListener('click', function () {
+      panel.classList.toggle('is-open');
+    });
+
+    panel.addEventListener('click', function (event) {
+      const clickedReset = event.target.closest('[data-theme-reset]');
+      if (clickedReset) {
+        localStorage.removeItem(THEME_KEY);
+        const theme = getTheme();
+        inputs.forEach(function (input) {
+          input.value = theme[input.getAttribute('data-theme-key')];
+        });
+        applyTheme(theme);
+        return;
+      }
+
+      const clickedCopy = event.target.closest('[data-theme-copy]');
+      if (clickedCopy) {
+        const text = themeCss(getTheme());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            clickedCopy.textContent = '已复制';
+            setTimeout(function () { clickedCopy.textContent = '复制 CSS'; }, 1500);
+          });
+        } else {
+          window.prompt('复制下面的 CSS：', text);
+        }
+      }
+    });
+  }
+
   function init() {
+    applyTheme(getTheme());
     renderNav();
     renderFooter();
     applyI18n();
     initScroll();
     initReveal();
     initActions();
+    initThemePanel();
   }
 
   window.NeoApp = {
