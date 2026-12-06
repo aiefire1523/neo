@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEO · 游记</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-list">
+  <header id="site-nav" class="site-header"></header>
+
+  <main>
+    <section class="list-hero">
+      <div class="container">
+        <h1 id="list-title"></h1>
+        <p id="list-subtitle"></p>
+      </div>
+    </section>
+
+    <section class="container list-content">
+      <div class="filter-bar" id="filter-bar"></div>
+      <div class="card-grid" id="post-grid"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.NeoApp.init();
+    window.NeoApp.renderListPage();
+  </script>
+</body>
+</html>

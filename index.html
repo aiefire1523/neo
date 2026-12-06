@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEO · 旅行档案</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+  <header id="site-nav" class="site-header"></header>
+
+  <main>
+    <section class="hero" data-post="kyoto">
+      <img class="hero-media" alt="">
+      <div class="hero-scrim"></div>
+      <div class="hero-inner reveal">
+        <p class="hero-kicker"></p>
+        <h1 class="hero-title"></h1>
+        <p class="hero-subtitle"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" data-hero-read href="#"></a>
+          <a class="btn btn-secondary" data-hero-all href="#"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero" data-post="iceland">
+      <img class="hero-media" alt="">
+      <div class="hero-scrim"></div>
+      <div class="hero-inner reveal">
+        <p class="hero-kicker"></p>
+        <h1 class="hero-title"></h1>
+        <p class="hero-subtitle"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" data-hero-read href="#"></a>
+          <a class="btn btn-secondary" data-hero-all href="#"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="teaser">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 id="featured-title"></h2>
+            <p id="featured-subtitle"></p>
+          </div>
+        </div>
+        <div class="card-grid" id="home-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.NeoApp.init();
+    window.NeoApp.renderHomeHeroes();
+    window.NeoApp.renderHomeGrid();
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEO · 游记</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-post">
+  <header id="site-nav" class="site-header"></header>
+
+  <main>
+    <section class="post-cover">
+      <img id="post-cover" alt="">
+      <div class="post-cover-inner reveal">
+        <p class="hero-kicker" id="post-location"></p>
+        <h1 id="post-title"></h1>
+        <p id="post-subtitle"></p>
+      </div>
+    </section>
+
+    <section class="post-layout">
+      <article class="post-body reveal" id="post-content"></article>
+      <aside class="post-aside">
+        <div class="info-card">
+          <h2 data-i18n="tripInfo"></h2>
+          <dl id="post-info"></dl>
+        </div>
+      </aside>
+    </section>
+
+    <section class="container back-wrap">
+      <a class="btn btn-secondary" id="back-link" href="#"></a>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/vendor/marked.min.js"></script>
+  <script src="js/vendor/purify.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/markdown.js"></script>
+  <script>
+    (function () {
+      window.NeoApp.init();
+
+      var params = new URLSearchParams(location.search);
+      var id = params.get('id') || 'kyoto';
+      var lang = window.NeoApp.getLang();
+      var post = window.NeoApp.getPost(id);
+
+      if (!post) {
+        location.href = window.NeoApp.withLang('list.html', lang);
+        return;
+      }
+
+      document.title = window.NeoApp.localize(post.name) + ' · NEO';
+
+      var cover = document.getElementById('post-cover');
+      cover.src = post.cover;
+      cover.alt = window.NeoApp.localize(post.name);
+
+      document.getElementById('post-location').textContent = window.NeoApp.localize(post.location);
+      document.getElementById('post-title').textContent = window.NeoApp.localize(post.name);
+      document.getElementById('post-subtitle').textContent = window.NeoApp.localize(post.subtitle);
+
+      var rows = [
+        ['date', post.date],
+        ['days', String(post.days)],
+        ['transport', window.NeoApp.localize(post.transport)],
+        ['gear', window.NeoApp.localize(post.gear)]
+      ];
+
+      document.getElementById('post-info').innerHTML = rows.map(function (row) {
+        return '<div class="info-row"><dt>' + window.NeoApp.t(row[0]) + '</dt><dd>' + row[1] + '</dd></div>';
+      }).join('');
+
+      var back = document.getElementById('back-link');
+      back.textContent = window.NeoApp.t('backToList');
+      back.href = window.NeoApp.withLang('list.html', lang);
+
+      window.NeoMarkdown.render(id, lang, document.getElementById('post-content'))
+        .catch(function (error) {
+          document.getElementById('post-content').textContent = window.NeoApp.t('loadError');
+          console.error(error);
+        });
+    })();
+  </script>
+</body>
+</html>

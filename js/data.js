@@ -1,0 +1,91 @@
+(function () {
+  const i18n = {
+    zh: {
+      brand: 'NEO',
+      navHome: '首页',
+      navJourneys: '游记',
+      heroKicker: '旅行档案',
+      readPost: '读游记',
+      allDestinations: '看全部目的地',
+      featuredTitle: '目的地',
+      featuredSubtitle: '从城市到荒野，慢慢走。',
+      listTitle: '所有游记',
+      listSubtitle: '一座城，一段路，一些值得记住的瞬间。',
+      filterAll: '全部',
+      filterCity: '城市',
+      filterNature: '自然',
+      tripInfo: '行程信息',
+      days: '天数',
+      transport: '交通',
+      gear: '装备',
+      date: '日期',
+      location: '地点',
+      backToList: '返回游记列表',
+      loadError: '文章加载失败，请确认 Markdown 文件是否存在。',
+      footer: '© 2026 NEO · 用脚步记录世界'
+    },
+    en: {
+      brand: 'NEO',
+      navHome: 'Home',
+      navJourneys: 'Journeys',
+      heroKicker: 'Travel Journal',
+      readPost: 'Read the story',
+      allDestinations: 'All destinations',
+      featuredTitle: 'Destinations',
+      featuredSubtitle: 'From cities to wilderness, slowly.',
+      listTitle: 'All journeys',
+      listSubtitle: 'A city, a road, and a few moments worth keeping.',
+      filterAll: 'All',
+      filterCity: 'City',
+      filterNature: 'Nature',
+      tripInfo: 'Trip details',
+      days: 'Days',
+      transport: 'Getting around',
+      gear: 'Gear',
+      date: 'Date',
+      location: 'Location',
+      backToList: 'Back to all journeys',
+      loadError: 'Could not load this story. Please check the Markdown file.',
+      footer: '© 2026 NEO · Recording the world on foot'
+    }
+  };
+
+  const posts = [
+    {
+      id: 'kyoto',
+      cover: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=2000&q=80',
+      thumb: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
+      date: '2025-04-12',
+      theme: 'city',
+      days: 7,
+      transport: { zh: '电车 + 步行', en: 'Train + walking' },
+      gear: { zh: '35mm 镜头、轻便背包、雨伞', en: '35mm lens, light daypack, umbrella' },
+      name: { zh: '京都', en: 'Kyoto' },
+      location: { zh: '日本 · 京都', en: 'Kyoto, Japan' },
+      subtitle: { zh: '七天，四座寺庙，一场春雨', en: 'Seven days, four temples, one spring rain' },
+      excerpt: {
+        zh: '雨把石板路洗得发亮。我们放慢脚步，在一座又一座寺院里，等花开，也等雨停。',
+        en: 'Rain polished the stone paths. We slowed down, waiting for blossoms and for the rain to stop, temple after temple.'
+      }
+    },
+    {
+      id: 'iceland',
+      cover: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=2000&q=80',
+      thumb: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1200&q=80',
+      date: '2024-09-03',
+      theme: 'nature',
+      days: 10,
+      transport: { zh: '自驾', en: 'Self-drive' },
+      gear: { zh: '防风外套、三脚架、车载充电器', en: 'Windbreaker, tripod, car charger' },
+      name: { zh: '冰岛', en: 'Iceland' },
+      location: { zh: '冰岛 · 环岛公路', en: 'Iceland · Ring Road' },
+      subtitle: { zh: '十天，一圈环岛路，和不停变脸的天空', en: 'Ten days, one ring road, and a sky that never stayed still' },
+      excerpt: {
+        zh: '风从平原上推过来，瀑布在远处摔成雾。这里的每一段路，都像换了一颗星球。',
+        en: 'Wind pushed across the plain and waterfalls broke into mist in the distance. Every stretch of road felt like a different planet.'
+      }
+    }
+  ];
+
+  window.SITE_DATA = { i18n: i18n, posts: posts };
+})();
