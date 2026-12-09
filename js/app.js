@@ -145,7 +145,7 @@
       const image = section.querySelector('.hero-media');
       image.src = post.cover;
       image.alt = localize(post.name);
-      section.querySelector('.hero-kicker').textContent = localize(post.location);
+      section.querySelector('.hero-kicker').textContent = localize(post.kicker || post.location);
       section.querySelector('.hero-title').textContent = localize(post.name);
       section.querySelector('.hero-subtitle').textContent = localize(post.subtitle);
 

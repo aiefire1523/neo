@@ -62,6 +62,7 @@
       gear: { zh: '35mm 镜头、轻便背包、雨伞', en: '35mm lens, light daypack, umbrella' },
       name: { zh: '京都', en: 'Kyoto' },
       location: { zh: '日本 · 京都', en: 'Kyoto, Japan' },
+      kicker: { zh: '去过的', en: 'Been there' },
       subtitle: { zh: '七天，四座寺庙，一场春雨', en: 'Seven days, four temples, one spring rain' },
       excerpt: {
         zh: '雨把石板路洗得发亮。我们放慢脚步，在一座又一座寺院里，等花开，也等雨停。',
