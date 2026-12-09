@@ -69,6 +69,23 @@
       }
     },
     {
+      id: 'nagoya',
+      cover: 'https://images.pexels.com/photos/2425464/pexels-photo-2425464.jpeg?auto=compress&cs=tinysrgb&w=2000',
+      thumb: 'https://images.pexels.com/photos/2425464/pexels-photo-2425464.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      date: '2025-11-18',
+      theme: 'city',
+      days: 4,
+      transport: { zh: '新干线 + 地铁', en: 'Shinkansen + subway' },
+      gear: { zh: '轻便相机、步行鞋', en: 'Light camera, walking shoes' },
+      name: { zh: '名古屋', en: 'Nagoya' },
+      location: { zh: '日本 · 爱知', en: 'Aichi, Japan' },
+      subtitle: { zh: '四天，一座城，和一顿味噌猪排', en: 'Four days, one city, and a plate of miso katsu' },
+      excerpt: {
+        zh: '没有京都的人潮，也没有东京的霓虹。名古屋把历史、工厂和味噌的香气，安静地放在同一条街上。',
+        en: 'No Kyoto crowds, no Tokyo neon. Nagoya quietly puts history, factories, and the smell of miso on the same street.'
+      }
+    },
+    {
       id: 'iceland',
       cover: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=2000&q=80',
       thumb: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1200&q=80',
