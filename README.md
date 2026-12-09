@@ -59,7 +59,7 @@ UI 按钮和导航文字在 `js/data.js` 的 `i18n` 里修改。
 
 ## 图片来源
 
-首期示例图片来自 [Unsplash](https://unsplash.com/license) 与 [Pexels](https://www.pexels.com/license/)（名古屋城照片由 Casia Charlie 拍摄），仅作占位演示。正式发布前请替换成你自己的旅行照片。
+首期示例图片来自 [Unsplash](https://unsplash.com/license)、[Pexels](https://www.pexels.com/license/)（名古屋城照片由 Casia Charlie 拍摄）与 [Wikimedia Commons](https://commons.wikimedia.org/)（鸭嘴兽照片由 Charles J. Sharp 拍摄，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)），仅作占位演示。正式发布前请替换成你自己的旅行照片。
 
 ## 设计说明
 

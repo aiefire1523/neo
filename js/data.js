@@ -102,6 +102,24 @@
         zh: '风从平原上推过来，瀑布在远处摔成雾。这里的每一段路，都像换了一颗星球。',
         en: 'Wind pushed across the plain and waterfalls broke into mist in the distance. Every stretch of road felt like a different planet.'
       }
+    },
+    {
+      id: 'australia',
+      cover: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/1920px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg',
+      thumb: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/1200px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg',
+      date: '2026-01-22',
+      theme: 'nature',
+      days: 6,
+      transport: { zh: '自驾 + 徒步', en: 'Self-drive + walking' },
+      gear: { zh: '长焦镜头、防水外套、驱蚊液', en: 'Telephoto lens, rain jacket, insect repellent' },
+      name: { zh: '澳大利亚', en: 'Australia' },
+      location: { zh: '澳大利亚 · 塔斯马尼亚', en: 'Tasmania, Australia' },
+      kicker: { zh: '野生的', en: 'In the wild' },
+      subtitle: { zh: '六天，一条河，和一只不肯露面的鸭嘴兽', en: 'Six days, one river, and a platypus that would not show itself' },
+      excerpt: {
+        zh: '为了在野外看一眼鸭嘴兽，我们飞了九千公里。它在水面下悄悄游过，只留下一圈涟漪。',
+        en: 'We flew nine thousand kilometres to see a platypus in the wild. It swam beneath the surface and left only a ring of ripples.'
+      }
     }
   ];
 
