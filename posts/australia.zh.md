@@ -2,7 +2,7 @@
 
 鸭嘴兽大概是最不像真实动物的真实动物：鸭子的嘴、海狸的尾巴、会下蛋，还是少数有毒的哺乳动物之一。第一次在纪录片里看到它时，我觉得这一定是拼出来的。于是六年后，我们真的飞了九千公里，来到塔斯马尼亚的河边。
 
-![水面上的鸭嘴兽](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/1600px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg)
+![水面上的鸭嘴兽](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/1920px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg)
 
 ## 等待
 

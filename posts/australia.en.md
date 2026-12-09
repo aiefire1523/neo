@@ -2,7 +2,7 @@
 
 The platypus may be the real animal that looks least real: a duck's bill, a beaver's tail, it lays eggs, and the male carries venom. When I first saw one in a documentary, I assumed someone had stitched it together. Six years later, we flew nine thousand kilometres to a riverbank in Tasmania.
 
-![A platypus at the surface](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/1600px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg)
+![A platypus at the surface](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/1920px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg)
 
 ## Waiting
 
